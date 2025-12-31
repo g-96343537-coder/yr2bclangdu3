@@ -16,7 +16,7 @@
       --muted:#7a6b7a;
       --shadow: 0 8px 24px rgba(122,107,122,0.12);
     }
-    /* ✅ 背景图已更换为鸭子壁纸 */
+    /* 背景图保持你设置的鸭子壁纸 */
     html,body{height:100%;margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:url('https://wallpapers.com/images/hd/kids-summer-ducklings-oaatr5rktn4u5y7f.jpg') center/cover no-repeat fixed;color:var(--text)}
     
     .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;}
@@ -183,10 +183,10 @@
   </div>
 
   <script>
-    // ⚠️ 替换这里为你新发布的 Web App URL
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbwpr4-LJJ1VlCm262q6RB4t-dTXHAZu6NBb5ULFD7PzaYC4ydNB2kSoq35CGIxkd-7DhQ/exec";
+    // ✅ 1. 更新了 GAS 链接（使用了之前那个功能更全的版本）
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbz6Cx8eX2guMerkXB-foaiHWeTn6qVCInPL6_HS6WFVl6Q_NZ2ijNAhMsonOsMBUiod3w/exec";
     
-    // ✅ 课文已更新为“美术课”
+    // 课文内容：美术课
     const sentences = [
       "老师在黑板上画了一条大马路，对我们说：“我们一起把这条马路变得更美丽，好吗？”",
       "同学们有的画大汽车，有的画小汽车。",
@@ -301,6 +301,10 @@
       formData.append('name', googleUser.name);
       formData.append('email', googleUser.email);
       formData.append('class', currentClass);
+      
+      // ✅ 2. 关键修改：指定了这一课的名称，数据会自动进入 "课文朗读-美术课"
+      formData.append('exercise', '课文朗读-美术课'); 
+
       formData.append('score', "完成");
       formData.append('total', sentences.length);
 
@@ -324,5 +328,4 @@
     };
   </script>
 </body>
-
 </html>
